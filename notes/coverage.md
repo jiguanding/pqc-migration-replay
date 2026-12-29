@@ -8,7 +8,11 @@ A maintainer runs the verification examples that apply to a protocol using ML-DS
 
 In the pinned example below the answer is **none**. All four expected a negative result. This observation concerns the choice of examples. The implementations agreed with the published outcomes.
 
-## Suggested text for the authors
+## Editorial follow-up
+
+The [revised paragraph and independent table check](selection-review.md) supersede the original suggestion below. The original run and its inputs are unchanged.
+
+## Original suggested text for the authors
 
 Add after the list of cases in §5.1.1, before the paragraph on multi-step algorithms.
 

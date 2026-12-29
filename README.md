@@ -13,6 +13,12 @@ This experiment asks two different questions.
 
 Start with [seven signer subsets for one classical rotation](results/classical.json), [cross-version KERI replay](results/keri-versions.json) or [six checks that distinguish outcome coverage from total passes](results/leave-one-out.tsv). The checks run locally with test keys. There is no live issuer, wallet, payment service or network submission.
 
+## Follow-up on test selection
+
+[Proposed §5.1.1 paragraph, evidence and independent table review](notes/selection-review.md) · [Patch](notes/section-5.1.1.patch)
+
+Run `python3 tests/check_selection.py` to trace ten joined rows back to seven selected cases. This follow-up leaves the [v0.1.0 observations](https://github.com/jiguanding/pqc-migration-replay/tree/59291f9cd8df8df3f476e75dbf7c31d865abaab0/results) unchanged.
+
 ## Check the source counts in one file
 
 Run [count.py](count.py) by itself with Python 3.9+ and no extra packages. The command `python3 count.py --fetch` reads just two public files, checks both digests and prints the seven endpoint IDs and the nine cells. For local copies, pass the directory containing the original files instead of `--fetch`. Compare [counts.txt](results/counts.txt). This quick review counts expected labels. It does not execute a verifier.

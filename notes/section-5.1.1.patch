@@ -1,0 +1,16 @@
+diff --git a/draft-irtf-cfrg-cryptography-specification.md b/draft-irtf-cfrg-cryptography-specification.md
+index 63897fe..385b477 100644
+--- a/draft-irtf-cfrg-cryptography-specification.md
++++ b/draft-irtf-cfrg-cryptography-specification.md
+@@ -780,4 +780,11 @@ should provide test vectors that cover:
+   boundary
+
++Give test cases distinct identifiers when applying defaults would
++otherwise make them indistinguishable.  For example, one case may
++omit an optional field and another may supply its default value
++explicitly.  For a signature profile, check that the selected
++vectors cover both successful verification and expected rejection
++for each supported parameter set.
++
+ For multi-step algorithms, at least one test vector should include
+ intermediate values, such as per-round state or derived subkeys, so
