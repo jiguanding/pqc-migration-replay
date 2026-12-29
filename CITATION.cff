@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Please cite the version used for your replication."
+type: software
+title: "Signature migration and verification coverage"
+authors:
+  - family-names: Ji
+    given-names: Guanding
+    affiliation: "Oovix Inc."
+version: 0.1.0
+date-released: 2026-12-29
+license: Apache-2.0
+repository-code: "https://github.com/jiguanding/pqc-migration-replay"

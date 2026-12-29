@@ -1,0 +1,11 @@
+node_modules/
+.inputs/
+output/
+.DS_Store
+*.tmp
+output-*/
+.venv/
+.upstream/
+__pycache__/
+wheel-result.json
+versions.json

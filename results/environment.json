@@ -1,0 +1,11 @@
+{
+  "node": "v24.19.0",
+  "openssl": "3.5.7",
+  "os": "darwin",
+  "arch": "arm64",
+  "post-quantum": "0.8.1",
+  "curves": "2.5.2",
+  "hashes": "2.5.1",
+  "go": "go version go1.25.14 darwin/arm64",
+  "circl": "github.com/cloudflare/circl v1.6.5"
+}

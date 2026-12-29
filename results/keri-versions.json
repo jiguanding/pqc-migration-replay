@@ -1,0 +1,42 @@
+[
+  {
+    "excludingReaderVersion": "4b54c10e6ba01e05b7716b2010b023d0370a0f4982f7af003a8329f7d9b4663c",
+    "finalEvent": "ELrQQGy1aDHafwYjShmOg5YSboD4Iwa7-ZuKXHA-4k0R",
+    "fixture": "classical",
+    "fixtureSha256": "f24fda5df5f3f09043cdc99bc1ecc23dc0120e1d29f516c71e4b0ba1decfac30",
+    "outputSha256": "0496614558963b68c66f69c3fff5a106babbbe816d8ad519f729b9839d763478",
+    "producer": "1.2.17",
+    "reader": "1.2.17",
+    "sequence": 2
+  },
+  {
+    "excludingReaderVersion": "4b54c10e6ba01e05b7716b2010b023d0370a0f4982f7af003a8329f7d9b4663c",
+    "finalEvent": "ELrQQGy1aDHafwYjShmOg5YSboD4Iwa7-ZuKXHA-4k0R",
+    "fixture": "classical",
+    "fixtureSha256": "f24fda5df5f3f09043cdc99bc1ecc23dc0120e1d29f516c71e4b0ba1decfac30",
+    "outputSha256": "4d54528a5183054f4cf0544167af705fcd1c78f554a9cdde8b6f20f4250a028e",
+    "producer": "1.2.17",
+    "reader": "1.3.6",
+    "sequence": 2
+  },
+  {
+    "excludingReaderVersion": "b46a1871347a7f95e9f2515a272826d19804f4055f47b19a2a605e94cfb65a28",
+    "finalEvent": "EGxcXEIm4t9nHprwuNgQZMr3eRyXoH9T2fePXSuXHvXf",
+    "fixture": "upstream",
+    "fixtureSha256": "d59bdd2c4f1b53b6047b652d6062cbb0b763cb15b934cf36a4bee376bc775057",
+    "outputSha256": "ec7ff6f9af6ecab1b6a2a4266ab5c38f23c40fffad4203eb268698e0675ea3a7",
+    "producer": "1.3.6",
+    "reader": "1.2.17",
+    "sequence": 2
+  },
+  {
+    "excludingReaderVersion": "b46a1871347a7f95e9f2515a272826d19804f4055f47b19a2a605e94cfb65a28",
+    "finalEvent": "EGxcXEIm4t9nHprwuNgQZMr3eRyXoH9T2fePXSuXHvXf",
+    "fixture": "upstream",
+    "fixtureSha256": "d59bdd2c4f1b53b6047b652d6062cbb0b763cb15b934cf36a4bee376bc775057",
+    "outputSha256": "aa2f59924814907dc597f294cc86c4ed535bc0ac1a834f1fc009f978b3a7848f",
+    "producer": "1.3.6",
+    "reader": "1.3.6",
+    "sequence": 2
+  }
+]

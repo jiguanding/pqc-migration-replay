@@ -1,0 +1,59 @@
+{
+  "cryptographicChecksPerEngine": {
+    "public": 75,
+    "adjacent": 12,
+    "migration": 55
+  },
+  "scenarios": 40,
+  "steps": 188,
+  "byDisposition": {
+    "accept": 117,
+    "noop": 6,
+    "hold": 14,
+    "observe": 23,
+    "reject": 11,
+    "deny": 12,
+    "release": 5
+  },
+  "matrix": {
+    "rotationAccepted": 4,
+    "recordAccepted": 10,
+    "masksPerEvent": 64,
+    "weightedCombinations": 16
+  },
+  "schedules": 48,
+  "stateAtJ": "6faae1edfc022df2b06e99f738772f5705664e440184da9f0b66219af80d771f",
+  "stateAtU": "6731fcd21da12a56688c29a4410e99361efe14a0425c5e3cdf2ac4b1e6b439dd",
+  "rawSizes": {
+    "H": {
+      "body": 356,
+      "ed": 64,
+      "ml": 0,
+      "bodyPlusSignatures": 420
+    },
+    "R": {
+      "body": 12454,
+      "ed": 128,
+      "ml": 6618,
+      "bodyPlusSignatures": 19200
+    },
+    "J": {
+      "body": 177,
+      "ed": 128,
+      "ml": 6618,
+      "bodyPlusSignatures": 6923
+    },
+    "U": {
+      "body": 12453,
+      "ed": 128,
+      "ml": 6618,
+      "bodyPlusSignatures": 19199
+    }
+  },
+  "fixtures": {
+    "fixtures/replay.json": "9d34c8638c9825bf20104c2a09c12bf6dc2af1bfaea7665d9781d8e093160f5a",
+    "fixtures/scenarios.json": "04ba7b1b06500ee088fa596c6a078c144124cbfcaa9e2ed91760f86c98edfe50",
+    "fixtures/adjacent.json": "34cc6871da7ea5240f958daff089212c9b8c1a8c9fc7d8bc3c484b8db45d2adf",
+    "data/sources.json": "ab536c1f4c91279af317d6154e161f95301223b7952d5a5dcc4122dec4133eff"
+  }
+}

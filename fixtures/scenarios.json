@@ -1,0 +1,1324 @@
+[
+  {
+    "id": "T01",
+    "label": "Historical rule on rebuild and harmless re-delivery",
+    "steps": [
+      {
+        "event": "H",
+        "expect": "accept/H"
+      },
+      {
+        "event": "R",
+        "expect": "accept/R"
+      },
+      {
+        "event": "J",
+        "expect": "accept/J"
+      },
+      {
+        "event": "H",
+        "expect": "noop/already_applied"
+      }
+    ]
+  },
+  {
+    "id": "T02",
+    "label": "First record after cutover applies exactly once",
+    "steps": [
+      {
+        "event": "H",
+        "expect": "accept/H"
+      },
+      {
+        "event": "R",
+        "expect": "accept/R"
+      },
+      {
+        "event": "J",
+        "expect": "accept/J"
+      },
+      {
+        "event": "J",
+        "expect": "noop/already_applied"
+      }
+    ]
+  },
+  {
+    "id": "T03",
+    "label": "Restore boundary after interruption",
+    "steps": [
+      {
+        "event": "H",
+        "expect": "accept/H"
+      },
+      {
+        "event": "R",
+        "marker": null,
+        "expect": "hold/no_boundary"
+      },
+      {
+        "restart": true,
+        "expect": "observe/reloaded"
+      },
+      {
+        "event": "R",
+        "expect": "accept/R"
+      },
+      {
+        "event": "J",
+        "expect": "accept/J"
+      }
+    ]
+  },
+  {
+    "id": "T04",
+    "label": "One signer lacks its second component",
+    "steps": [
+      {
+        "event": "H",
+        "expect": "accept/H"
+      },
+      {
+        "event": "R",
+        "expect": "accept/R"
+      },
+      {
+        "event": "J",
+        "proofs": {
+          "C": "both",
+          "A": "ed"
+        },
+        "expect": "reject/current_threshold"
+      }
+    ]
+  },
+  {
+    "id": "T05",
+    "label": "Well-formed component belongs to a different record",
+    "steps": [
+      {
+        "event": "H",
+        "expect": "accept/H"
+      },
+      {
+        "event": "R",
+        "expect": "accept/R"
+      },
+      {
+        "event": "J",
+        "proofs": {
+          "C": "both",
+          "A": "other"
+        },
+        "expect": "reject/invalid_component"
+      }
+    ]
+  },
+  {
+    "id": "T06",
+    "label": "Capability is temporarily unavailable, then restored",
+    "steps": [
+      {
+        "event": "H",
+        "expect": "accept/H"
+      },
+      {
+        "event": "R",
+        "expect": "accept/R"
+      },
+      {
+        "event": "J",
+        "noML": true,
+        "expect": "hold/unsupported"
+      },
+      {
+        "restart": true,
+        "expect": "observe/reloaded"
+      },
+      {
+        "event": "J",
+        "expect": "accept/J"
+      }
+    ]
+  },
+  {
+    "id": "T07",
+    "label": "Two partial positions cannot be pooled",
+    "steps": [
+      {
+        "event": "H",
+        "expect": "accept/H"
+      },
+      {
+        "event": "R",
+        "expect": "accept/R"
+      },
+      {
+        "event": "J",
+        "proofs": {
+          "C": "both",
+          "A": "ed",
+          "D": "ml"
+        },
+        "expect": "reject/current_threshold"
+      }
+    ]
+  },
+  {
+    "id": "T08",
+    "label": "The same attachment is repeated",
+    "steps": [
+      {
+        "event": "H",
+        "expect": "accept/H"
+      },
+      {
+        "event": "R",
+        "expect": "accept/R"
+      },
+      {
+        "event": "J",
+        "proofs": {
+          "C": "both"
+        },
+        "duplicate": true,
+        "expect": "reject/duplicate"
+      }
+    ]
+  },
+  {
+    "id": "T09",
+    "label": "First half-weight clause complete, second incomplete",
+    "steps": [
+      {
+        "clause": {
+          "A": "both",
+          "B": "both",
+          "C": "both"
+        },
+        "expect": "reject/clause"
+      }
+    ]
+  },
+  {
+    "id": "T10",
+    "label": "New authority passes, prior authority falls short",
+    "steps": [
+      {
+        "event": "H",
+        "expect": "accept/H"
+      },
+      {
+        "event": "R",
+        "proofs": {
+          "C": "both",
+          "D": "both"
+        },
+        "expect": "reject/prior_threshold"
+      }
+    ]
+  },
+  {
+    "id": "T11",
+    "label": "Prior positions 2 and 0 move to 0 and 1",
+    "steps": [
+      {
+        "event": "H",
+        "expect": "accept/H"
+      },
+      {
+        "event": "R",
+        "expect": "accept/R"
+      }
+    ]
+  },
+  {
+    "id": "T12",
+    "label": "An exposed key does not match its claimed commitment",
+    "steps": [
+      {
+        "event": "H",
+        "expect": "accept/H"
+      },
+      {
+        "event": "X",
+        "expect": "reject/prior_key"
+      }
+    ]
+  },
+  {
+    "id": "T13",
+    "label": "Delegation arrives after a restart",
+    "steps": [
+      {
+        "event": "H",
+        "expect": "accept/H"
+      },
+      {
+        "event": "R",
+        "delegation": null,
+        "expect": "hold/no_delegation"
+      },
+      {
+        "restart": true,
+        "expect": "observe/reloaded"
+      },
+      {
+        "event": "R",
+        "expect": "accept/R"
+      },
+      {
+        "event": "J",
+        "expect": "accept/J"
+      }
+    ]
+  },
+  {
+    "id": "T14",
+    "label": "A signed directory update replaces a witness route",
+    "steps": [
+      {
+        "event": "H",
+        "expect": "accept/H"
+      },
+      {
+        "event": "R",
+        "expect": "accept/R"
+      },
+      {
+        "event": "J",
+        "expect": "accept/J"
+      },
+      {
+        "directory": true,
+        "expect": "accept/directory_updated"
+      }
+    ]
+  },
+  {
+    "id": "T15",
+    "label": "Revocation before release leaves the issuer history intact",
+    "steps": [
+      {
+        "event": "H",
+        "expect": "accept/H"
+      },
+      {
+        "event": "R",
+        "expect": "accept/R"
+      },
+      {
+        "event": "J",
+        "expect": "accept/J"
+      },
+      {
+        "release": {
+          "roleHead": "role8",
+          "limitHead": "limit5",
+          "role": "role8",
+          "limit": "limit5",
+          "journalHead": "journal0",
+          "journal": "journal0",
+          "approval": true,
+          "accountPair": true
+        },
+        "expect": "deny/revoked"
+      }
+    ]
+  },
+  {
+    "id": "T16",
+    "label": "Approval does not follow a changed destination",
+    "steps": [
+      {
+        "event": "H",
+        "expect": "accept/H"
+      },
+      {
+        "event": "R",
+        "expect": "accept/R"
+      },
+      {
+        "event": "J",
+        "expect": "accept/J"
+      },
+      {
+        "release": {
+          "roleHead": "role7",
+          "limitHead": "limit5",
+          "role": "role7",
+          "limit": "limit5",
+          "journalHead": "journal0",
+          "journal": "journal0",
+          "approval": true,
+          "accountPair": true,
+          "change": {
+            "payee": "p2"
+          }
+        },
+        "expect": "deny/changed_intent"
+      },
+      {
+        "release": {
+          "roleHead": "role7",
+          "limitHead": "limit5",
+          "role": "role7",
+          "limit": "limit5",
+          "journalHead": "journal0",
+          "journal": "journal0",
+          "approval": true,
+          "accountPair": true,
+          "change": {
+            "network": "L2-test"
+          }
+        },
+        "expect": "deny/changed_intent"
+      }
+    ]
+  },
+  {
+    "id": "R01",
+    "label": "Approved recovery reaches the same head with or without restart",
+    "steps": [
+      {
+        "event": "H",
+        "expect": "accept/H"
+      },
+      {
+        "event": "R",
+        "expect": "accept/R"
+      },
+      {
+        "event": "J",
+        "expect": "accept/J"
+      },
+      {
+        "event": "U",
+        "approved": true,
+        "expect": "accept/U"
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "label": "Restore, hold for missing recovery approval, resume once",
+    "steps": [
+      {
+        "event": "H",
+        "expect": "accept/H"
+      },
+      {
+        "event": "R",
+        "expect": "accept/R"
+      },
+      {
+        "event": "J",
+        "expect": "accept/J"
+      },
+      {
+        "restart": true,
+        "expect": "observe/reloaded"
+      },
+      {
+        "event": "U",
+        "expect": "hold/no_recovery_approval"
+      },
+      {
+        "restart": true,
+        "expect": "observe/reloaded"
+      },
+      {
+        "event": "U",
+        "approved": true,
+        "expect": "accept/U"
+      },
+      {
+        "event": "U",
+        "expect": "noop/already_applied"
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "label": "A delay in recovery delegation cannot advance state",
+    "steps": [
+      {
+        "event": "H",
+        "expect": "accept/H"
+      },
+      {
+        "event": "R",
+        "expect": "accept/R"
+      },
+      {
+        "event": "J",
+        "expect": "accept/J"
+      },
+      {
+        "event": "U",
+        "approved": true,
+        "delegation": null,
+        "expect": "hold/no_delegation"
+      },
+      {
+        "restart": true,
+        "expect": "observe/reloaded"
+      },
+      {
+        "event": "U",
+        "approved": true,
+        "expect": "accept/U"
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "label": "After restoration the old grant is stale, then confirmed revoked",
+    "steps": [
+      {
+        "event": "H",
+        "expect": "accept/H"
+      },
+      {
+        "event": "R",
+        "expect": "accept/R"
+      },
+      {
+        "event": "J",
+        "expect": "accept/J"
+      },
+      {
+        "restart": true,
+        "expect": "observe/reloaded"
+      },
+      {
+        "event": "U",
+        "approved": true,
+        "expect": "accept/U"
+      },
+      {
+        "release": {
+          "roleHead": "role8",
+          "limitHead": "limit5",
+          "role": "role7",
+          "limit": "limit5",
+          "journalHead": "journal0",
+          "journal": "journal0",
+          "approval": true,
+          "accountPair": true
+        },
+        "expect": "hold/stale_snapshot"
+      },
+      {
+        "release": {
+          "roleHead": "role8",
+          "limitHead": "limit5",
+          "role": "role8",
+          "limit": "limit5",
+          "journalHead": "journal0",
+          "journal": "journal0",
+          "approval": true,
+          "accountPair": true
+        },
+        "expect": "deny/revoked"
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "label": "Authority cannot be inferred from an offline backup",
+    "steps": [
+      {
+        "event": "H",
+        "expect": "accept/H"
+      },
+      {
+        "event": "R",
+        "expect": "accept/R"
+      },
+      {
+        "event": "J",
+        "expect": "accept/J"
+      },
+      {
+        "restart": true,
+        "expect": "observe/reloaded"
+      },
+      {
+        "event": "U",
+        "approved": true,
+        "expect": "accept/U"
+      },
+      {
+        "release": {
+          "roleHead": null,
+          "limitHead": "limit5",
+          "role": "role7",
+          "limit": "limit5",
+          "journalHead": "journal0",
+          "journal": "journal0",
+          "approval": true,
+          "accountPair": true
+        },
+        "expect": "hold/no_live_head"
+      },
+      {
+        "release": {
+          "roleHead": "role7",
+          "limitHead": null,
+          "role": "role7",
+          "limit": "limit5",
+          "journalHead": "journal0",
+          "journal": "journal0",
+          "approval": true,
+          "accountPair": true
+        },
+        "expect": "hold/no_live_head"
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "label": "Reinstatement requires a fresh approval and account signatures",
+    "steps": [
+      {
+        "event": "H",
+        "expect": "accept/H"
+      },
+      {
+        "event": "R",
+        "expect": "accept/R"
+      },
+      {
+        "event": "J",
+        "expect": "accept/J"
+      },
+      {
+        "restart": true,
+        "expect": "observe/reloaded"
+      },
+      {
+        "event": "U",
+        "approved": true,
+        "expect": "accept/U"
+      },
+      {
+        "release": {
+          "roleHead": "role9",
+          "limitHead": "limit5",
+          "role": "role9",
+          "limit": "limit5",
+          "journalHead": "journal0",
+          "journal": "journal0",
+          "approval": true,
+          "accountPair": true
+        },
+        "expect": "deny/new_approval"
+      },
+      {
+        "release": {
+          "roleHead": "role9",
+          "limitHead": "limit5",
+          "role": "role9",
+          "limit": "limit5",
+          "journalHead": "journal0",
+          "journal": "journal0",
+          "approval": true,
+          "accountPair": true,
+          "request": "renewed"
+        },
+        "expect": "release/approved"
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "label": "Current grant and mandate survive key-only recovery",
+    "steps": [
+      {
+        "event": "H",
+        "expect": "accept/H"
+      },
+      {
+        "event": "R",
+        "expect": "accept/R"
+      },
+      {
+        "event": "J",
+        "expect": "accept/J"
+      },
+      {
+        "restart": true,
+        "expect": "observe/reloaded"
+      },
+      {
+        "event": "U",
+        "approved": true,
+        "expect": "accept/U"
+      },
+      {
+        "release": {
+          "roleHead": "role7",
+          "limitHead": "limit5",
+          "role": "role7",
+          "limit": "limit5",
+          "journalHead": "journal0",
+          "journal": "journal0",
+          "approval": true,
+          "accountPair": true
+        },
+        "expect": "release/approved"
+      },
+      {
+        "restart": true,
+        "expect": "observe/reloaded"
+      },
+      {
+        "release": {
+          "roleHead": "role7",
+          "limitHead": "limit5",
+          "role": "role7",
+          "limit": "limit5",
+          "journalHead": "journal0",
+          "journal": "journal0",
+          "approval": true,
+          "accountPair": true
+        },
+        "expect": "noop/used_reference"
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "label": "A reduced mandate supersedes the archived one",
+    "steps": [
+      {
+        "event": "H",
+        "expect": "accept/H"
+      },
+      {
+        "event": "R",
+        "expect": "accept/R"
+      },
+      {
+        "event": "J",
+        "expect": "accept/J"
+      },
+      {
+        "restart": true,
+        "expect": "observe/reloaded"
+      },
+      {
+        "event": "U",
+        "approved": true,
+        "expect": "accept/U"
+      },
+      {
+        "release": {
+          "roleHead": "role7",
+          "limitHead": "limit6",
+          "role": "role7",
+          "limit": "limit5",
+          "journalHead": "journal0",
+          "journal": "journal0",
+          "approval": true,
+          "accountPair": true
+        },
+        "expect": "hold/stale_snapshot"
+      },
+      {
+        "release": {
+          "roleHead": "role7",
+          "limitHead": "limit6",
+          "role": "role7",
+          "limit": "limit6",
+          "journalHead": "journal0",
+          "journal": "journal0",
+          "approval": true,
+          "accountPair": true
+        },
+        "expect": "deny/mandate"
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "label": "Recovery cannot proceed with only one complete position",
+    "steps": [
+      {
+        "event": "H",
+        "expect": "accept/H"
+      },
+      {
+        "event": "R",
+        "expect": "accept/R"
+      },
+      {
+        "event": "J",
+        "expect": "accept/J"
+      },
+      {
+        "event": "U",
+        "approved": true,
+        "proofs": {
+          "F": "both"
+        },
+        "expect": "reject/current_threshold"
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "label": "Recovery cannot substitute for the missing prior event",
+    "steps": [
+      {
+        "event": "H",
+        "expect": "accept/H"
+      },
+      {
+        "event": "R",
+        "expect": "accept/R"
+      },
+      {
+        "event": "U",
+        "approved": true,
+        "expect": "reject/not_successor"
+      }
+    ]
+  },
+  {
+    "id": "R11",
+    "label": "A valid delegation for another event is irrelevant",
+    "steps": [
+      {
+        "event": "H",
+        "expect": "accept/H"
+      },
+      {
+        "event": "R",
+        "delegation": "DU",
+        "expect": "reject/delegation_binding"
+      }
+    ]
+  },
+  {
+    "id": "R12",
+    "label": "A signed cutover for a different rotation cannot select R",
+    "steps": [
+      {
+        "event": "H",
+        "expect": "accept/H"
+      },
+      {
+        "event": "R",
+        "marker": "BX",
+        "expect": "reject/boundary_binding"
+      }
+    ]
+  },
+  {
+    "id": "R13",
+    "label": "Clock boundary is inclusive for an approval",
+    "steps": [
+      {
+        "event": "H",
+        "expect": "accept/H"
+      },
+      {
+        "event": "R",
+        "expect": "accept/R"
+      },
+      {
+        "event": "J",
+        "expect": "accept/J"
+      },
+      {
+        "restart": true,
+        "expect": "observe/reloaded"
+      },
+      {
+        "event": "U",
+        "approved": true,
+        "expect": "accept/U"
+      },
+      {
+        "release": {
+          "roleHead": "role7",
+          "limitHead": "limit5",
+          "role": "role7",
+          "limit": "limit5",
+          "journalHead": "journal0",
+          "journal": "journal0",
+          "approval": true,
+          "accountPair": true,
+          "now": 140
+        },
+        "expect": "release/approved"
+      }
+    ]
+  },
+  {
+    "id": "R14",
+    "label": "Expired approval and stale mandate have different dispositions",
+    "steps": [
+      {
+        "event": "H",
+        "expect": "accept/H"
+      },
+      {
+        "event": "R",
+        "expect": "accept/R"
+      },
+      {
+        "event": "J",
+        "expect": "accept/J"
+      },
+      {
+        "restart": true,
+        "expect": "observe/reloaded"
+      },
+      {
+        "event": "U",
+        "approved": true,
+        "expect": "accept/U"
+      },
+      {
+        "release": {
+          "roleHead": "role7",
+          "limitHead": "limit5",
+          "role": "role7",
+          "limit": "limit5",
+          "journalHead": "journal0",
+          "journal": "journal0",
+          "approval": true,
+          "accountPair": true,
+          "now": 141
+        },
+        "expect": "deny/expired_intent"
+      },
+      {
+        "release": {
+          "roleHead": "role7",
+          "limitHead": "limit5",
+          "role": "role7",
+          "limit": "limit5",
+          "journalHead": "journal0",
+          "journal": "journal0",
+          "approval": true,
+          "accountPair": true,
+          "now": 156
+        },
+        "expect": "hold/expired_evidence"
+      }
+    ]
+  },
+  {
+    "id": "R15",
+    "label": "Authentication leaves the consent check independent",
+    "steps": [
+      {
+        "event": "H",
+        "expect": "accept/H"
+      },
+      {
+        "event": "R",
+        "expect": "accept/R"
+      },
+      {
+        "event": "J",
+        "expect": "accept/J"
+      },
+      {
+        "restart": true,
+        "expect": "observe/reloaded"
+      },
+      {
+        "event": "U",
+        "approved": true,
+        "expect": "accept/U"
+      },
+      {
+        "release": {
+          "roleHead": "role7",
+          "limitHead": "limit5",
+          "role": "role7",
+          "limit": "limit5",
+          "journalHead": "journal0",
+          "journal": "journal0",
+          "approval": false,
+          "accountPair": true
+        },
+        "expect": "deny/missing_consent"
+      },
+      {
+        "release": {
+          "roleHead": "role7",
+          "limitHead": "limit5",
+          "role": "role7",
+          "limit": "limit5",
+          "journalHead": "journal0",
+          "journal": "journal0",
+          "approval": true,
+          "accountPair": false
+        },
+        "expect": "deny/account_pair"
+      }
+    ]
+  },
+  {
+    "id": "R16",
+    "label": "Prior receipt survives recovery and prevents a second release",
+    "steps": [
+      {
+        "event": "H",
+        "expect": "accept/H"
+      },
+      {
+        "event": "R",
+        "expect": "accept/R"
+      },
+      {
+        "event": "J",
+        "expect": "accept/J"
+      },
+      {
+        "release": {
+          "roleHead": "role7",
+          "limitHead": "limit5",
+          "role": "role7",
+          "limit": "limit5",
+          "journalHead": "journal0",
+          "journal": "journal0",
+          "approval": true,
+          "accountPair": true
+        },
+        "expect": "release/approved"
+      },
+      {
+        "restart": true,
+        "expect": "observe/reloaded"
+      },
+      {
+        "event": "U",
+        "approved": true,
+        "expect": "accept/U"
+      },
+      {
+        "release": {
+          "roleHead": "role7",
+          "limitHead": "limit5",
+          "role": "role7",
+          "limit": "limit5",
+          "journalHead": "journal0",
+          "journal": "journal0",
+          "approval": true,
+          "accountPair": true
+        },
+        "expect": "noop/used_reference"
+      }
+    ]
+  },
+  {
+    "id": "R17",
+    "label": "A valid role alone cannot approve 40000 against a 25000 ceiling",
+    "steps": [
+      {
+        "event": "H",
+        "expect": "accept/H"
+      },
+      {
+        "event": "R",
+        "expect": "accept/R"
+      },
+      {
+        "event": "J",
+        "expect": "accept/J"
+      },
+      {
+        "restart": true,
+        "expect": "observe/reloaded"
+      },
+      {
+        "event": "U",
+        "approved": true,
+        "expect": "accept/U"
+      },
+      {
+        "release": {
+          "roleHead": "role7",
+          "limitHead": "limit5",
+          "role": "role7",
+          "limit": "limit5",
+          "journalHead": "journal0",
+          "journal": "journal0",
+          "approval": true,
+          "accountPair": true,
+          "request": "large"
+        },
+        "expect": "deny/mandate"
+      }
+    ]
+  },
+  {
+    "id": "R18",
+    "label": "Available history is insufficient when the first covered event is missing",
+    "steps": [
+      {
+        "event": "H",
+        "expect": "accept/H"
+      },
+      {
+        "event": "R",
+        "expect": "accept/R"
+      },
+      {
+        "release": {
+          "roleHead": "role7",
+          "limitHead": "limit5",
+          "role": "role7",
+          "limit": "limit5",
+          "journalHead": "journal0",
+          "journal": "journal0",
+          "approval": true,
+          "accountPair": true
+        },
+        "expect": "hold/incomplete_history"
+      }
+    ]
+  },
+  {
+    "id": "R19",
+    "label": "R itself requires dual evidence and a verified boundary",
+    "steps": [
+      {
+        "event": "H",
+        "expect": "accept/H"
+      },
+      {
+        "event": "R",
+        "noML": true,
+        "expect": "hold/unsupported"
+      },
+      {
+        "restart": true,
+        "expect": "observe/reloaded"
+      },
+      {
+        "event": "R",
+        "expect": "accept/R"
+      },
+      {
+        "event": "J",
+        "expect": "accept/J"
+      }
+    ]
+  },
+  {
+    "id": "R20",
+    "label": "Two complete weighted clauses",
+    "steps": [
+      {
+        "clause": {
+          "A": "both",
+          "B": "both",
+          "C": "both",
+          "D": "both"
+        },
+        "expect": "observe/met"
+      }
+    ]
+  },
+  {
+    "id": "R21",
+    "label": "Same grant after an old restore, external receipt journal offline",
+    "steps": [
+      {
+        "event": "H",
+        "expect": "accept/H"
+      },
+      {
+        "event": "R",
+        "expect": "accept/R"
+      },
+      {
+        "event": "J",
+        "expect": "accept/J"
+      },
+      {
+        "restart": true,
+        "expect": "observe/reloaded"
+      },
+      {
+        "event": "U",
+        "approved": true,
+        "expect": "accept/U"
+      },
+      {
+        "release": {
+          "roleHead": "role7",
+          "limitHead": "limit5",
+          "role": "role7",
+          "limit": "limit5",
+          "journalHead": null,
+          "journal": "journal0",
+          "approval": true,
+          "accountPair": true
+        },
+        "expect": "hold/journal_offline"
+      }
+    ]
+  },
+  {
+    "id": "R22",
+    "label": "An old signed receipt snapshot is superseded by an independent head",
+    "steps": [
+      {
+        "event": "H",
+        "expect": "accept/H"
+      },
+      {
+        "event": "R",
+        "expect": "accept/R"
+      },
+      {
+        "event": "J",
+        "expect": "accept/J"
+      },
+      {
+        "restart": true,
+        "expect": "observe/reloaded"
+      },
+      {
+        "event": "U",
+        "approved": true,
+        "expect": "accept/U"
+      },
+      {
+        "release": {
+          "roleHead": "role7",
+          "limitHead": "limit5",
+          "role": "role7",
+          "limit": "limit5",
+          "journalHead": "journal1",
+          "journal": "journal0",
+          "approval": true,
+          "accountPair": true
+        },
+        "expect": "hold/journal_stale"
+      },
+      {
+        "release": {
+          "roleHead": "role7",
+          "limitHead": "limit5",
+          "role": "role7",
+          "limit": "limit5",
+          "journalHead": "journal1",
+          "journal": "journal1",
+          "approval": true,
+          "accountPair": true
+        },
+        "expect": "noop/remote_receipt"
+      }
+    ]
+  },
+  {
+    "id": "R23",
+    "label": "A receipt for an earlier request leaves an independently reapproved reference available",
+    "steps": [
+      {
+        "event": "H",
+        "expect": "accept/H"
+      },
+      {
+        "event": "R",
+        "expect": "accept/R"
+      },
+      {
+        "event": "J",
+        "expect": "accept/J"
+      },
+      {
+        "restart": true,
+        "expect": "observe/reloaded"
+      },
+      {
+        "event": "U",
+        "approved": true,
+        "expect": "accept/U"
+      },
+      {
+        "release": {
+          "roleHead": "role9",
+          "limitHead": "limit5",
+          "role": "role9",
+          "limit": "limit5",
+          "journalHead": "journal1",
+          "journal": "journal1",
+          "approval": true,
+          "accountPair": true,
+          "request": "renewed"
+        },
+        "expect": "release/approved"
+      }
+    ]
+  },
+  {
+    "id": "R24",
+    "label": "A fresh credential alone cannot restore an obsolete transaction scope",
+    "steps": [
+      {
+        "event": "H",
+        "expect": "accept/H"
+      },
+      {
+        "event": "R",
+        "expect": "accept/R"
+      },
+      {
+        "event": "J",
+        "expect": "accept/J"
+      },
+      {
+        "restart": true,
+        "expect": "observe/reloaded"
+      },
+      {
+        "event": "U",
+        "approved": true,
+        "expect": "accept/U"
+      },
+      {
+        "release": {
+          "roleHead": "role7",
+          "limitHead": "limit5",
+          "role": "role7",
+          "limit": "limit5",
+          "journalHead": "journal0",
+          "journal": "journal0",
+          "approval": true,
+          "accountPair": true,
+          "change": {
+            "asset": "different"
+          }
+        },
+        "expect": "deny/changed_intent"
+      },
+      {
+        "release": {
+          "roleHead": "role7",
+          "limitHead": "limit5",
+          "role": "role7",
+          "limit": "limit5",
+          "journalHead": "journal0",
+          "journal": "journal0",
+          "approval": true,
+          "accountPair": true,
+          "change": {
+            "amount": 22000
+          }
+        },
+        "expect": "deny/changed_intent"
+      }
+    ]
+  }
+]

@@ -1,0 +1,13 @@
+dependency,authoritative_input,restore_check,when_unresolved,evidence_to_keep,case
+Historical issuer authority,Trusted initial public key and signed prior event,Apply the original rule to archived bytes,Stop rebuilding the prefix,Event digest and sequence,T01
+Activation authority,Signed profile record,Match issuer sequence prior digest and activation event,Hold at the last verified prefix,Version and activation digest,T03
+Prior key commitments,Prior signed next list,Match exposed keys to prior positions independently of current order,Withhold rotation,Current indices and prior indices,T10 T11 T12
+Required component support,Profile plus verifier capabilities,Require a complete position with the correct context,Hold on unsupported profile,Provider revision and missing capability,T04 T05 T06
+Weighted signing rule,Independent clause definition,Recompute each clause,Withhold if a clause is incomplete,Eligible positions per clause,T09 R20
+Delegation evidence,Signed delegation approval,Check the specific target before advancing,Hold until approval arrives,Target digest and authority,T13 R11
+Witness discovery,Signed directory update,Resolve the newly authorized route,Stop using an obsolete route,Old and new test endpoint identifiers,T14
+Recovery authority,Prior commitments and signed approval,Apply recovery to the authorized prior head only,Retain the previous head,Authorization record and resulting state,R02 R03 R09
+Role status,Current registry head and signed snapshot,Match the current role and version,Hold on stale data and deny on revocation,Revision and release verdict,T15 R04 R06
+Business limits,Current mandate head and signed mandate,Recheck ceiling and scope,Hold stale limits and deny excess,Limit revision and scope decision,R08 R17
+Transaction consent,Explicit intent approval and account signatures,Bind network recipient amount asset and expiration,Require a new decision,Test request reference and decision,T16 R13 R14 R15 R24
+Execution receipt,Independent journal head and receipt evidence,Check the exact reference before release,Hold until resolved and never repeat a spent request,Journal revision and disposition,R16 R21 R22 R23

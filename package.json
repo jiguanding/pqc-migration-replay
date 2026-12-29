@@ -1,0 +1,19 @@
+{
+  "name": "migration-evidence",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24.8.0"
+  },
+  "scripts": {
+    "test": "node run.mjs --noble",
+    "full": "node run.mjs --all"
+  },
+  "dependencies": {
+    "@noble/post-quantum": "0.8.1",
+    "@noble/curves": "2.5.2"
+  },
+  "description": "Verification coverage and key migration replay experiments",
+  "license": "Apache-2.0"
+}

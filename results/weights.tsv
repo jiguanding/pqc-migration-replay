@@ -1,0 +1,17 @@
+A	B	C	D	result
+none	none	none	none	clause
+none	none	none	both	clause
+none	none	both	none	clause
+none	none	both	both	clause
+none	both	none	none	clause
+none	both	none	both	clause
+none	both	both	none	clause
+none	both	both	both	clause
+both	none	none	none	clause
+both	none	none	both	clause
+both	none	both	none	clause
+both	none	both	both	clause
+both	both	none	none	clause
+both	both	none	both	clause
+both	both	both	none	clause
+both	both	both	both	met

@@ -1,0 +1,120 @@
+{
+  "decisions": [
+    {
+      "result": "withheld_current",
+      "rotationWireBytes": 636,
+      "signers": "C",
+      "sn": 0
+    },
+    {
+      "result": "withheld_current",
+      "rotationWireBytes": 636,
+      "signers": "A",
+      "sn": 0
+    },
+    {
+      "result": "withheld_current",
+      "rotationWireBytes": 632,
+      "signers": "D",
+      "sn": 0
+    },
+    {
+      "result": "applied",
+      "rotationWireBytes": 728,
+      "signers": "CA",
+      "sn": 1
+    },
+    {
+      "result": "withheld_prior",
+      "rotationWireBytes": 724,
+      "signers": "CD",
+      "sn": 0
+    },
+    {
+      "result": "withheld_prior",
+      "rotationWireBytes": 724,
+      "signers": "AD",
+      "sn": 0
+    },
+    {
+      "result": "applied",
+      "rotationWireBytes": 816,
+      "signers": "CAD",
+      "sn": 1
+    }
+  ],
+  "delayed": [
+    {
+      "coldReplay": true,
+      "escrow": [
+        1,
+        1,
+        0
+      ],
+      "first": "CD",
+      "savedEvents": 3,
+      "then": "A"
+    },
+    {
+      "coldReplay": true,
+      "escrow": [
+        1,
+        1,
+        0
+      ],
+      "first": "AD",
+      "savedEvents": 3,
+      "then": "C"
+    },
+    {
+      "coldReplay": true,
+      "escrow": [
+        1,
+        1,
+        0
+      ],
+      "first": "C",
+      "savedEvents": 3,
+      "then": "A"
+    },
+    {
+      "coldReplay": true,
+      "escrow": [
+        1,
+        1,
+        0
+      ],
+      "first": "A",
+      "savedEvents": 3,
+      "then": "C"
+    }
+  ],
+  "fixtureSha256": "d59bdd2c4f1b53b6047b652d6062cbb0b763cb15b934cf36a4bee376bc775057",
+  "rebuilt": {
+    "keys": [
+      "DM5WvMScuXCSSOuLA-EdBw0r4WvsUu9iqzvW3MF56FR1",
+      "DNwITtjItvY1KbuN3oqDZu6MHyC1IdKt28nDedPm3gZO",
+      "DFWUhREpDUiU7YHR_dAS50Dpg6KR44CmcTpWynsPEJLk"
+    ],
+    "nextKeys": [
+      "EIboavTM9J7IL1I_sJLYHYZEhEXB5Nure8pMVu3iVgKv",
+      "EGF5bRTJi2sjysLAhwzm0bxL4LsXr3a4Y4FQOpxmCr5k",
+      "ENS44_AHjrhbdDjEj68sO7eEEdf8dG6dnUWaCKIWlkKO"
+    ],
+    "nextThreshold": "2",
+    "said": "EGxcXEIm4t9nHprwuNgQZMr3eRyXoH9T2fePXSuXHvXf",
+    "sn": 2,
+    "threshold": "2"
+  },
+  "roundTrips": [
+    "Kever.state",
+    "Parser stream",
+    "Parser framed events"
+  ],
+  "version": "1.2.17",
+  "wireBytes": {
+    "H": 485,
+    "J": 383,
+    "R": 728
+  }
+}

@@ -1,0 +1,13 @@
+id	source	alg	form	ctxBytes	inputId	profile	inScope	expected	result	match
+adj.44.1.1	Local	ML-DSA-44	explicit	1	0f6d72e034ec5d5d5300ecc1e121146531104ae65fbb81c467102bf0e9577cd6	full	true	accept	accept	yes
+adj.44.1.254	Local	ML-DSA-44	explicit	254	945b53b3ea66608f7042fd9ff5a77e34e049c42b969512436106555cd82e73dc	full	true	reject	reject	yes
+adj.44.254.1	Local	ML-DSA-44	explicit	1	18fc40f0b2a197e6f5dd69110a9d67dd74212c913908a05f2269e86529d566f9	full	true	reject	reject	yes
+adj.44.254.254	Local	ML-DSA-44	explicit	254	82bcab664153b105db2241af6bed9761e3c4fc153dd046085523fc9589edc6a2	full	true	accept	accept	yes
+adj.65.1.1	Local	ML-DSA-65	explicit	1	43e71507f4164b2b25a5d7d3fbad3de7dd12583ca4e7cd5ece24d48c1020ea4f	full	true	accept	accept	yes
+adj.65.1.254	Local	ML-DSA-65	explicit	254	80f56719a5a32e0eb347600f2f12a24c5d489517142621112a456f7a425fdc0c	full	true	reject	reject	yes
+adj.65.254.1	Local	ML-DSA-65	explicit	1	2a5097118093cbdf9fecdb0f3669c17292db2eb5a76eaa45d7a7ca92cd96a586	full	true	reject	reject	yes
+adj.65.254.254	Local	ML-DSA-65	explicit	254	c429775073ea215db7301306d4f7f3557228a7a71b7df1074fe2ba13806bfd28	full	true	accept	accept	yes
+adj.87.1.1	Local	ML-DSA-87	explicit	1	d078c8d8363c1fc9c7aae482420393bd7786dcc6f67616e04779665a1e93a69c	full	true	accept	accept	yes
+adj.87.1.254	Local	ML-DSA-87	explicit	254	2c4bc979b5b3afce7f005ad75407767425935ec65e2e86d5d0d3f3015c3ab1f4	full	true	reject	reject	yes
+adj.87.254.1	Local	ML-DSA-87	explicit	1	795dbb54f99109d28b418132125b6e96f03e7ddb0516d8be8e20fb999f1d6eb0	full	true	reject	reject	yes
+adj.87.254.254	Local	ML-DSA-87	explicit	254	bf535c478015dd959f3c881e56c58c04b5b7a64aba9aa66ba1a473c8de18e5f0	full	true	accept	accept	yes

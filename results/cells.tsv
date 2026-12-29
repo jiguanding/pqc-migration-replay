@@ -1,0 +1,19 @@
+phase	alg	bucket	listed	eligible	executed	matched	positive	negative	distinct	added	witnessed
+base45	ML-DSA-44	0	2	2	2	2	0	2	2		false
+base45	ML-DSA-44	1..254	12	12	12	12	2	10	12		true
+base45	ML-DSA-44	255	1	1	1	1	1	0	1		false
+base45	ML-DSA-65	0	1	1	1	1	0	1	1		false
+base45	ML-DSA-65	1..254	13	13	13	13	3	10	13		true
+base45	ML-DSA-65	255	1	1	1	1	0	1	1		false
+base45	ML-DSA-87	0	1	1	1	1	0	1	1		false
+base45	ML-DSA-87	1..254	13	13	13	13	3	10	13		true
+base45	ML-DSA-87	255	1	1	1	1	0	1	1		false
+plus6	ML-DSA-44	0	3	3	3	3	1	2	3	wy44.2	true
+plus6	ML-DSA-44	1..254	12	12	12	12	2	10	12		true
+plus6	ML-DSA-44	255	2	2	2	2	1	1	2	x44.2-4	true
+plus6	ML-DSA-65	0	2	2	2	2	1	1	2	wy65.2	true
+plus6	ML-DSA-65	1..254	13	13	13	13	3	10	13		true
+plus6	ML-DSA-65	255	2	2	2	2	1	1	2	wy65.4	true
+plus6	ML-DSA-87	0	2	2	2	2	1	1	2	wy87.2	true
+plus6	ML-DSA-87	1..254	13	13	13	13	3	10	13		true
+plus6	ML-DSA-87	255	2	2	2	2	1	1	2	wy87.4	true

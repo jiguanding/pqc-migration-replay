@@ -1,0 +1,17 @@
+ML-DSA-44 bytes 0 IDs (1, 2) expected False
+ML-DSA-44 bytes 255 IDs (1, 3) expected True
+ML-DSA-44 bytes 0 IDs (1, 6) expected False
+ML-DSA-65 bytes 0 IDs (3, 40) expected False
+ML-DSA-65 bytes 255 IDs (3, 41) expected False
+ML-DSA-87 bytes 255 IDs (5, 64) expected False
+ML-DSA-87 bytes 0 IDs (5, 72) expected False
+algorithm  length  accept  reject
+ML-DSA-44      0      0      2
+ML-DSA-44 1..254      2     10
+ML-DSA-44    255      1      0
+ML-DSA-65      0      0      1
+ML-DSA-65 1..254      3     10
+ML-DSA-65    255      0      1
+ML-DSA-87      0      0      1
+ML-DSA-87 1..254      3     10
+ML-DSA-87    255      0      1
