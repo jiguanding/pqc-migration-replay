@@ -19,6 +19,8 @@ Start with [seven signer subsets for one classical rotation](results/classical.j
 
 Run `python3 tests/check_selection.py` to trace ten joined rows back to seven selected cases. This follow-up leaves the [v0.1.0 observations](https://github.com/jiguanding/pqc-migration-replay/tree/59291f9cd8df8df3f476e75dbf7c31d865abaab0/results) unchanged.
 
+[Did the verifier receive an explicit context?](notes/interface-boundary.md) Compare the [24 JavaScript calls](results/interface-boundary.tsv) or rerun the six source cases on Node and noble.
+
 ## Check the source counts in one file
 
 Run [count.py](count.py) by itself with Python 3.9+ and no extra packages. The command `python3 count.py --fetch` reads just two public files, checks both digests and prints the seven endpoint IDs and the nine cells. For local copies, pass the directory containing the original files instead of `--fetch`. Compare [counts.txt](results/counts.txt). This quick review counts expected labels. It does not execute a verifier.
