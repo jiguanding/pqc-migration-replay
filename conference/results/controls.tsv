@@ -1,0 +1,12 @@
+check	result
+lost receipt	detected
+repeated receipt	detected
+unplanned receipt	detected
+wrong schedule	detected
+wrong input label	detected
+filled context labelled as preserved	detected
+unexpected boolean result	detected
+unrun labelled as a rejection	detected
+default call labelled as explicit	detected
+reverse receipt order	unchanged
+exception changed to false in a second report	one changed receipt
